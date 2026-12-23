@@ -14,7 +14,7 @@ export const MovieDetail = () => {
     async function fetchMovie(){
       setLoading(true);
       try {
-        const response = await fetch(`https://api.themoviedb.org/3/movie/${params.id}?api_key=b80d59c33d6d57ed9c7e3713f91c188a`);
+        const response = await fetch(`https://api.themoviedb.org/3/movie/${params.id}?api_key=${process.env.REACT_APP_API_KEY}`);
         const json = await response.json();
         setMovie(json);
       } finally {
